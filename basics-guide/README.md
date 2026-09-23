@@ -1,6 +1,6 @@
 # Basics Guide - CEG3120
 
-A comprehensive personal reference guide for Git, Docker, and SSH operations used throughout this course.
+Reference guide for Git, Docker, and SSH operations 
 
 ---
 
