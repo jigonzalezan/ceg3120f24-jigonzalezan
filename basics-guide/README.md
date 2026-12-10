@@ -379,3 +379,31 @@ The passwords in this example are only for demonstration purposes. Real password
   * *Example*: `docker compose -f compose.yaml logs web`
 
 After starting the services and allowing them to initialize, the website can be accessed at `http://localhost:8080`.
+
+---
+
+## 8. Resources
+
+### Course Notes
+
+* [CEG3120 - Git and Bash 101](https://github.com/pattonsgirl/CEG3120/blob/main/CourseNotes/git-bash101.md): Git commands and repository structure.
+* [CEG3120 - GitHub Actions 101](https://github.com/pattonsgirl/CEG3120/blob/main/CourseNotes/github-actions.md): Workflows, triggers, jobs, runners, and actions.
+* [CEG3120 - Containers](https://github.com/pattonsgirl/CEG3120/blob/main/CourseNotes/containers.md): Docker commands, container management, and Dockerfile instructions.
+
+### Additional Resources
+
+* [GitHub Actions Documentation](https://docs.github.com/en/actions): Workflow configuration and management.
+* [Docker Personal Access Tokens](https://docs.docker.com/security/access-tokens/personal-access-tokens/): Creating and using personal access tokens.
+* [Docker Compose Documentation](https://docs.docker.com/compose/): Compose file structure, service configuration, and commands.
+
+### AI Assistance
+
+ChatGPT was used to help organize the new sections, explain commands in English, provide some example configurations, and check the Bonus 3 requirements against the course notes.
+
+Some of the prompts were used were for:
+
+* Organizing the README and its sections.
+* Explaining technical concepts and commands in English.
+* Finding relevant information in the course notes.
+* Providing examples of Docker commands and configuration files.
+* Checking that the documentation meets the Bonus 3 rubric requirements.
