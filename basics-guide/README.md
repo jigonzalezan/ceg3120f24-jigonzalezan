@@ -54,6 +54,14 @@ The `.git` folder is a hidden directory at the root of a Git repository that sto
 * **Location**: Located in the root directory of the repository (`/.gitignore`).
 * **Purpose**: Specifies intentionally untracked file patterns (such as build outputs, secret environment files, or OS system files) that Git should ignore and never prompt to stage.
 
+### `.github` Folder
+The `.github` folder is located at the root of the repository and contains configuration files used by GitHub. GitHub looks for this folder to find files related to repository automation and other GitHub features.
+
+* **workflows/**: Contains YAML files that define GitHub Actions workflows.
+* **actions/**: Can contain custom actions used by workflows.
+* *Example*: `.github/workflows/build.yml` can contain a workflow that automatically builds an application when changes are pushed to the repository.
+
+
 ---
 
 ## 3. Command Line Docker
@@ -105,4 +113,5 @@ The `.git` folder is a hidden directory at the root of a Git repository that sto
        HostName 54.210.10.1
        User ubuntu
        IdentityFile ~/.ssh/my-aws-key.pem
+  ```
 
