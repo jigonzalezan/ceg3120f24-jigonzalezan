@@ -212,3 +212,60 @@ jobs:
 The GitHub Actions Marketplace contains existing actions that can be included in workflows instead of writing every task from scratch.
 
 * [GitHub Actions Marketplace](https://github.com/marketplace?type=actions)
+
+---
+
+## 6. Dockerfiles
+
+A Dockerfile is a text file containing the instructions needed to build a Docker image. Docker reads these instructions when the `docker build` command is executed.
+
+### Dockerfile Instructions
+
+* **FROM**: Specifies the base image used to build the new image.
+  * *Example*: `FROM nginx:latest`
+
+* **COPY**: Copies files or directories from the build context into the image.
+  * *Example*: `COPY index.html /usr/share/nginx/html/index.html`
+
+* **ADD**: Copies files into the image, similar to COPY, but can also extract local tar archives and download files from remote URLs.
+  * *Example*: `ADD website.tar.gz /usr/share/nginx/html/`
+  * **Difference between ADD and COPY**: COPY is preferred for simply copying local files. ADD provides additional functionality, such as automatically extracting local tar archives.
+
+* **RUN**: Executes a command during the image build process.
+  * *Example*: `RUN mkdir -p /usr/share/nginx/html/images`
+
+* **CMD**: Specifies the default command executed when a container starts from the image. Unlike RUN, CMD is executed when the container starts, not when the image is built.
+  * *Example*: `CMD ["nginx", "-g", "daemon off;"]`
+
+* **EXPOSE**: Documents the port that the application uses inside the container. It does not automatically publish the port on the host.
+  * *Example*: `EXPOSE 80`
+
+### Dockerfile Example
+
+The following Dockerfile creates an image for a simple website using Nginx.
+
+```dockerfile
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+RUN mkdir -p /usr/share/nginx/html/images
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+To build the image from a directory containing the Dockerfile and index.html:
+
+```bash
+docker build -t my-website:latest .
+```
+
+To create and run a container from the image:
+
+```bash
+docker run -d -p 8080:80 --name my-website my-website:latest
+```
+
+The website can then be accessed at `http://localhost:8080`.
