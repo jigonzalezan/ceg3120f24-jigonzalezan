@@ -73,7 +73,16 @@ The `.github` folder is located at the root of the repository and contains confi
   * *Example*: `docker images`
 * **run**: Creates and starts a new container instance from a specified image.
   * *Example*: `docker run -it -p 8080:80 --name my-web-server nginx`
-  * *Flags*: `-it` runs interactively with a pseudo-TTY terminal; `-p` maps host port to container port (`host:container`); `--name` assigns a custom container name.
+  * *Flags*:
+    * `-it`: Runs the container interactively with a pseudo-TTY terminal.
+    * `-p`: Maps a host port to a container port.
+    * `--name`: Assigns a custom name to the container.
+    * `-d`: Runs the container in the background (detached mode).
+      * *Example*: `docker run -d -p 8080:80 nginx`
+    * `--restart`: Defines when Docker should automatically restart a container.
+      * *Example*: `docker run -d --restart unless-stopped --name web-server nginx`
+    * `-v`: Mounts a host directory or a Docker volume inside the container.
+      * *Example*: `docker run -d -p 8080:80 -v "$(pwd)/website:/usr/share/nginx/html" nginx`
 * **start**: Starts one or more stopped containers.
   * *Example*: `docker start my-web-server`
 * **stop**: Gracefully stops one or more running containers.
@@ -89,6 +98,24 @@ The `.github` folder is located at the root of the repository and contains confi
 * **rm**: Removes containers or images from local storage.
   * *Removing a container*: `docker rm my-web-server`
   * *Removing an image*: `docker rmi nginx`
+* **login**: Authenticates the user to DockerHub so images can be pushed or pulled from repositories that require authentication.
+  * *Example*: `docker login -u ignaciooga`
+  * **Personal Access Token (PAT)**: A token that can be used instead of the account password.
+    1. Sign in to DockerHub.
+    2. Go to Account Settings and select Personal Access Tokens.
+    3. Select Generate new token.
+    4. Give the token a name, set an expiration date, and select the required permissions.
+    5. Generate the token and store it securely.
+    6. Run `docker login -u ignaciooga` and enter the PAT when asked for a password.
+  * A PAT should never be committed to a GitHub repository.
+* **build**: Builds a Docker image using the instructions in a Dockerfile.
+  * *Example*: `docker build -t ignaciooga/ceg3120-site:latest .`
+  * `-t` assigns a name and tag to the image.
+  * `.` specifies the current directory as the build context.
+* **pull**: Downloads an image from a remote container registry to the local system. If no tag is specified, Docker uses `latest` by default.
+  * *Example*: `docker pull ignaciooga/ceg3120-site:latest`
+* **push**: Uploads a local image to a remote container registry. The image must have the correct repository name and tag, and the user must have permission to push it.
+  * *Example*: `docker push ignaciooga/ceg3120-site:latest`
 
 ---
 
