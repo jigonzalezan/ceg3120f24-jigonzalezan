@@ -400,7 +400,7 @@ After starting the services and allowing them to initialize, the website can be 
 
 ChatGPT was used to help organize the new sections, explain commands in English, provide some example configurations, and check the Bonus 3 requirements against the course notes.
 
-The main requests were related to:
+The main requests were in Spanish but they were related to:
 
 * Organizing the README and its sections.
 * Explaining technical concepts and commands in English.
