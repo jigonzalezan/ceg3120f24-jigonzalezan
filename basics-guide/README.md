@@ -140,7 +140,7 @@ The `.github` folder is located at the root of the repository and contains confi
        HostName 54.210.10.1
        User ubuntu
        IdentityFile ~/.ssh/my-aws-key.pem
-  ```
+   ```
 
 ---
 
