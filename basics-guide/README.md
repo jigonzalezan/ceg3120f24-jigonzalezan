@@ -115,3 +115,73 @@ The `.github` folder is located at the root of the repository and contains confi
        IdentityFile ~/.ssh/my-aws-key.pem
   ```
 
+---
+
+## 5. GitHub Actions
+
+GitHub Actions is a tool used to automate tasks such as building, testing, and deploying applications.
+
+### Workflow Files
+
+* **Location**: Workflow files must be placed inside the `.github/workflows/` directory of the repository.
+* **Format**: Workflows are written in YAML using the `.yml` or `.yaml` extension.
+* **Example**: `.github/workflows/build.yml`.
+* **Disable a workflow**: Go to the Actions tab on GitHub, select the workflow, open the three-dot menu, and select Disable workflow. This stops the workflow from being triggered without deleting its file.
+
+### Workflow Structure
+
+* **name**: Defines the name of the workflow.
+* **on**: Specifies the event that triggers the workflow.
+* **jobs**: Defines the jobs that the workflow will execute.
+* **runs-on**: Specifies the runner where a job will execute.
+* **steps**: Contains the individual tasks performed by a job.
+* **run**: Executes a shell command.
+* **uses**: Runs an existing action.
+
+### Triggers
+
+A trigger is an event that starts a workflow. For example, the following trigger runs a workflow whenever a commit is pushed to the main branch.
+
+```yaml
+on:
+  push:
+    branches:
+      - main
+```
+
+Other triggers include `pull_request`, `schedule`, and `workflow_dispatch`.
+
+* [GitHub Actions Events](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows)
+
+### Jobs and Runners
+
+A job contains a group of steps that execute on the same runner. A runner is the environment responsible for executing those steps. GitHub provides hosted runners, but users can also configure their own self-hosted runners.
+
+The following example runs a job on an Ubuntu runner when changes are pushed to the main branch.
+
+```yaml
+name: Example Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  example-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print message
+        run: echo "Workflow started"
+
+      - name: Check Docker version
+        run: docker --version
+```
+
+* [GitHub Actions Runners](https://docs.github.com/en/actions/using-jobs/choosing-the-runner-for-a-job)
+
+### GitHub Actions Marketplace
+
+The GitHub Actions Marketplace contains existing actions that can be included in workflows instead of writing every task from scratch.
+
+* [GitHub Actions Marketplace](https://github.com/marketplace?type=actions)
